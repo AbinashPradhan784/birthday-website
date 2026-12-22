@@ -10,7 +10,7 @@
 // (Capital letters and extra spaces are ignored when checking.)
 // Note: anyone who opens the file's source code could read this,
 // so it is meant as a gentle "surprise lock", not real security.
-const SECRET_PASSWORD = "bablu";
+const SECRET_PASSWORD = "1124";
 
 // Message shown when the password is wrong (change the wording here)
 const WRONG_PASSWORD_MESSAGE = "Hmm, that doesn't seem right. Please try once more. 🌸";
