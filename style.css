@@ -1,0 +1,275 @@
+/* =====================================================
+   BIRTHDAY SURPRISE – STYLES
+   Sections: 1 Theme · 2 Base · 3 Pages · 4 Lock · 5 Home
+             6 Photos · 7 Videos · 8 Letter · 9 Effects · 10 Responsive
+   ===================================================== */
+
+/* ---------- 1. THEME ----------
+   CHANGE COLORS AND FONTS HERE. Everything else uses these variables. */
+:root {
+  --cream:      #fbf4e6;   /* page background */
+  --paper:      #fffaf0;   /* cards and letter paper */
+  --blush:      #f3c9cf;   /* soft pink */
+  --rose:       #d98c9a;   /* deeper pink for buttons */
+  --rose-dark:  #b86575;
+  --beige:      #e9dcc3;   /* borders and shadows */
+  --gold:       #c99c3f;   /* golden accents */
+  --ink:        #5a4540;   /* main text */
+
+  /* Built-in fonts only (nothing is downloaded). The browser uses the first one the device has. */
+  --font-script: "Segoe Script", "Bradley Hand", "Snell Roundhand", "Apple Chancery", "Brush Script MT", "Comic Sans MS", cursive;   /* handwritten headings */
+  --font-body:   Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;                                            /* body text */
+}
+
+/* ---------- 2. BASE ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  line-height: 1.75;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(243,201,207,.45), transparent 45%),
+    radial-gradient(circle at 90% 90%, rgba(233,220,195,.7), transparent 45%),
+    var(--cream);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.script-title {
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 2.9rem);
+  line-height: 1.2;
+  color: var(--rose-dark);
+}
+.script-title.big { font-size: clamp(2.6rem, 9vw, 4.2rem); }
+.script-line {
+  font-family: var(--font-script);
+  font-size: 1.7rem;
+  color: var(--rose-dark);
+  line-height: 1.4;
+}
+.subtitle { font-style: italic; font-size: 1.1rem; margin-top: .4rem; }
+
+/* Paper-like card used all over the site */
+.paper {
+  background:
+    repeating-linear-gradient(0deg, rgba(201,156,63,.03) 0 2px, transparent 2px 5px),
+    var(--paper);
+  border: 1px solid var(--beige);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(120,90,60,.13), inset 0 0 0 5px var(--paper), inset 0 0 0 6px rgba(201,156,63,.35);
+}
+
+/* Buttons */
+.btn {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  background: var(--rose);
+  border: none;
+  border-radius: 999px;
+  padding: .85rem 1.6rem;
+  min-height: 48px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(184,101,117,.3);
+  transition: background .25s, transform .2s;
+}
+.btn:hover { background: var(--rose-dark); transform: translateY(-2px); }
+.btn:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.btn.ghost {
+  background: transparent;
+  color: var(--rose-dark);
+  border: 1.5px solid var(--rose);
+  box-shadow: none;
+}
+.btn.ghost:hover { background: var(--blush); }
+
+/* ---------- 3. PAGE SWITCHING ---------- */
+main { position: relative; z-index: 2; }
+.page { display: none; min-height: 100vh; padding: 2rem 1.1rem 3rem; }
+.page.active { display: block; animation: pageIn .7s ease both; }
+.page#page-lock.active { display: flex; align-items: center; justify-content: center; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.wrap { max-width: 1040px; margin: 0 auto; }
+.wrap.narrow { max-width: 680px; }
+.page-head { text-align: center; margin-bottom: 2rem; }
+.intro-note { max-width: 520px; margin: .8rem auto 0; font-size: .98rem; }
+.page-nav { display: flex; justify-content: space-between; gap: .8rem; flex-wrap: wrap; margin-top: 2.5rem; }
+.page-nav.center { justify-content: center; }
+
+/* ---------- 4. LOCK SCREEN ---------- */
+.lock-card { width: 100%; max-width: 430px; padding: 2.4rem 1.6rem; text-align: center; }
+.gift { animation: bob 3.5s ease-in-out infinite; }
+.lock-card p { margin-top: .6rem; }
+.lock-form { margin-top: 1.4rem; display: flex; flex-direction: column; gap: .9rem; }
+.lock-form input {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-align: center;
+  padding: .85rem 1rem;
+  border: 1.5px solid var(--beige);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+.error-msg { min-height: 1.5em; font-size: .92rem; color: var(--rose-dark); margin: 0 !important; }
+.lock-card.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+
+/* ---------- 5. HOME ---------- */
+.cake { display: block; margin: 0 auto .6rem; }
+.flame { transform-origin: 70px 18px; animation: flicker 2s ease-in-out infinite; }
+@keyframes flicker { 50% { transform: scale(1.1, .94); } }
+
+.message { max-width: 640px; margin: 0 auto; padding: 2rem 1.6rem; text-align: center; }
+.message p + p { margin-top: 1rem; }
+.small-wish { max-width: 560px; margin: 1.6rem auto 2.2rem; text-align: center; font-style: italic; color: var(--gold); }
+
+.nav-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.nav-card { padding: 1.8rem 1.3rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.card-icon { font-size: 2.6rem; }
+.nav-card h2 { font-family: var(--font-script); font-size: 1.9rem; color: var(--rose-dark); line-height: 1.2; }
+.nav-card p { font-size: .95rem; flex: 1; }
+.site-footer { text-align: center; margin-top: 2.8rem; font-size: .92rem; font-style: italic; }
+
+/* ---------- 6. PHOTO GALLERY ---------- */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.6rem; }
+.polaroid {
+  background: #fff;
+  padding: .8rem .8rem 1rem;
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(120,90,60,.2);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.tilt-1 { transform: rotate(-2deg); }
+.tilt-2 { transform: rotate(1.6deg); }
+.tilt-3 { transform: rotate(-1deg); }
+.polaroid:hover { transform: rotate(0) scale(1.04); box-shadow: 0 14px 30px rgba(120,90,60,.28); }
+.photo-frame {
+  aspect-ratio: 1 / 1;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--beige);
+  /* soft placeholder shown until a real photo is added */
+  background: linear-gradient(135deg, var(--blush), var(--beige));
+}
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-frame.missing img { display: none; }
+.polaroid figcaption { font-family: var(--font-script); font-size: 1.45rem; line-height: 1.3; text-align: center; margin-top: .8rem; color: var(--ink); }
+
+/* ---------- 7. VIDEOS ---------- */
+.video-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.6rem; }
+.video-card { padding: 1.3rem; text-align: center; }
+.video-frame {
+  border-radius: 14px; overflow: hidden;
+  border: 3px solid #fff; outline: 1px solid var(--beige);
+  background: linear-gradient(135deg, var(--blush), var(--beige));
+  aspect-ratio: 16 / 10;
+  box-shadow: 0 6px 16px rgba(120,90,60,.2);
+}
+.video-frame video { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
+.video-card h2 { font-family: var(--font-script); font-size: 1.8rem; color: var(--rose-dark); margin-top: .9rem; line-height: 1.2; }
+.video-card p { font-size: .95rem; }
+
+/* ---------- 8. LETTER ---------- */
+.letter { padding: 2.6rem 2rem; border: 2px solid rgba(201,156,63,.55); }
+.letter .script-title { text-align: center; margin-bottom: 1.6rem; }
+.letter p { margin-bottom: 1.1rem; font-size: 1.05rem; }
+.letter .script-line { margin-top: 1.4rem; text-align: center; }
+.signoff { margin-top: 2rem !important; text-align: right; font-style: italic; color: var(--rose-dark); }
+
+/* ---------- 9. EFFECTS (floating decorations + confetti) ---------- */
+.float-layer, .confetti-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.float-layer { z-index: 1; }
+.confetti-layer { z-index: 5; }
+
+.float-item { position: absolute; bottom: -40px; opacity: 0; animation: floatUp linear infinite; }
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0); opacity: 0; }
+  10%  { opacity: .5; }
+  90%  { opacity: .4; }
+  100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; }
+}
+
+.confetti-piece { position: absolute; top: -30px; animation: confettiFall linear forwards; }
+@keyframes confettiFall {
+  to { transform: translateY(110vh) translateX(var(--drift)) rotate(360deg); opacity: .2; }
+}
+
+/* ---------- 10. RESPONSIVE ---------- */
+@media (max-width: 860px) {
+  .nav-cards { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .gallery   { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 540px) {
+  .gallery { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+  .letter  { padding: 2rem 1.2rem; }
+  .page-nav .btn { width: 100%; }
+}
+
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ---------- 11. ADDED: CHAPTER TITLE, SHAYARI PAGE, LETTER HIGHLIGHTS ---------- */
+.chapter-title { font-family: var(--font-script); font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.3; color: var(--rose-dark); margin-bottom: 1.2rem; }
+.closing-line { font-weight: 700; color: var(--rose-dark); }
+.home-gap { height: 2.2rem; }
+
+/* Shayari */
+.poem-card { padding: 2.4rem 1.6rem; text-align: center; border: 2px solid rgba(201,156,63,.45); animation: fadeSlow 1.4s ease both; }
+.verse { font-size: clamp(1.1rem, 3.6vw, 1.3rem); line-height: 2; margin-bottom: 1.5rem; }
+.verse:last-of-type { margin-bottom: 1rem; }
+.poem-deco { color: var(--rose); letter-spacing: .6em; font-size: 1.1rem; }
+.poem-deco.top { margin-bottom: 1.6rem; }
+.poem-deco.bottom { color: var(--gold); }
+@keyframes fadeSlow { from { opacity: 0; } to { opacity: 1; } }
+
+/* Letter additions */
+.letter .script-title { font-size: clamp(1.6rem, 5.2vw, 2.3rem); }
+.highlight-q {
+  font-family: var(--font-script); font-weight: 700; font-size: clamp(1.5rem, 5vw, 1.9rem);
+  text-align: center; color: var(--rose-dark); line-height: 1.4;
+  background: linear-gradient(transparent 55%, rgba(243,201,207,.75) 55%);
+  padding: .4rem .6rem; margin: 1.6rem 0 !important;
+}
+.signoff { font-family: var(--font-script); font-size: 1.35rem; }
+
+/* ---------- 12. ADDED: BIRTHDAY DATE BADGE, DEDICATION, LETTER GREETING ---------- */
+.date-badge {
+  display: inline-block;
+  margin: 1rem auto .2rem;
+  padding: .4rem 1.2rem;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 4vw, 1.5rem);
+  color: var(--rose-dark);
+  background: rgba(255,250,240,.85);
+  border: 1.5px solid rgba(201,156,63,.65);
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(120,90,60,.12);
+}
+.date-badge span { color: var(--gold); font-size: .9em; margin: 0 .25em; }
+.letter .date-badge { display: table; margin: -.6rem auto 1.4rem; }
+
+.poem-dedication {
+  font-family: var(--font-script); font-weight: 700;
+  font-size: clamp(1.5rem, 5vw, 1.9rem);
+  color: var(--rose-dark); margin-bottom: 1.6rem;
+}
+.letter .letter-greeting {
+  font-family: var(--font-script); font-weight: 700;
+  font-size: 1.6rem; color: var(--rose-dark); margin-bottom: 1rem;
+}

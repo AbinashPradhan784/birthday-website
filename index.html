@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Birthday Surprise for Punam</title>
+
+  <!-- Keeps this private surprise out of Google/Bing search results -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Blank tab icon: stops the browser asking the server for a favicon file (no external link) -->
+  <link rel="icon" href="data:,">
+
+  <!-- FONTS: change them in style.css, section "1. THEME" (no external files are used) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- TO CHANGE THE NAME OR DATE: search this file for "Punam" and "24 December" and edit each place. -->
+
+  <!-- Floating hearts / flowers / stars are created by script.js inside this layer -->
+  <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+  <!-- Confetti is created by script.js inside this layer -->
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <main>
+
+    <!-- ============================================================
+         PAGE 1: PASSWORD SCREEN
+         (The password itself lives in script.js, NOT here.)
+         ============================================================ -->
+    <section class="page active" id="page-lock" data-page="lock">
+      <div class="lock-card paper">
+        <div class="gift" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="92" height="92">
+            <rect x="14" y="40" width="72" height="48" rx="6" fill="#f3c9cf"/>
+            <rect x="10" y="30" width="80" height="16" rx="5" fill="#e9aab4"/>
+            <rect x="45" y="30" width="10" height="58" fill="#e3c27a"/>
+            <path d="M50 30 C32 6 12 22 36 30 Z" fill="#e3c27a"/>
+            <path d="M50 30 C68 6 88 22 64 30 Z" fill="#d9b563"/>
+            <circle cx="50" cy="30" r="5" fill="#c99c3f"/>
+          </svg>
+        </div>
+        <h1 class="script-title">A Little Birthday Surprise 🎁</h1>
+        <p>Someone has prepared something special for you, Punam.</p>
+
+        <div class="lock-form">
+          <label class="sr-only" for="passwordInput">Password</label>
+          <input type="password" id="passwordInput" placeholder="Enter the password" autocomplete="off">
+          <button class="btn" id="unlockBtn" type="button">Unlock My Surprise ❤️</button>
+          <p class="error-msg" id="errorMsg" role="alert" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2: BIRTHDAY HOME
+         ============================================================ -->
+    <section class="page" id="page-home" data-page="home">
+      <div class="wrap">
+        <header class="page-head">
+          <!-- Decorative birthday cake -->
+          <svg class="cake" viewBox="0 0 140 130" width="130" height="120" aria-hidden="true">
+            <rect x="66" y="14" width="8" height="26" rx="3" fill="#f3d9a4"/>
+            <path class="flame" d="M70 3 C63 12 64 18 70 18 C76 18 77 12 70 3Z" fill="#e8b04a"/>
+            <rect x="20" y="64" width="100" height="54" rx="10" fill="#f6dfe1"/>
+            <rect x="32" y="38" width="76" height="34" rx="9" fill="#fbeff0" stroke="#efc9cf"/>
+            <path d="M20 74 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0" fill="none" stroke="#e9aab4" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="46" cy="96" r="4" fill="#e3c27a"/><circle cx="70" cy="100" r="4" fill="#e9aab4"/><circle cx="94" cy="96" r="4" fill="#e3c27a"/>
+            <ellipse cx="70" cy="120" rx="62" ry="6" fill="#e6d3b3"/>
+          </svg>
+          <!-- EDIT HERE: home heading + subtitle -->
+          <h1 class="script-title big">Happy Birthday, Punam! 🎂</h1>
+          <!-- EDIT HERE: birthday date badge -->
+          <p class="date-badge"><span aria-hidden="true">✿</span> 24 December | A Special Day <span aria-hidden="true">✿</span></p>
+          <p class="subtitle">Today is a little reminder of how special this day is.</p>
+        </header>
+
+        <!-- EDIT HERE: main birthday message (Chapter 01) -->
+        <article class="paper message">
+          <h2 class="chapter-title">Chapter 01 — The Day My Favourite Person Was Born ❤️</h2>
+          <p>Today is a very special day, Punam, because someone incredibly special was born.</p>
+          <p>Maybe for the world, it's just another birthday, but for me, this date, 24 December, carries a different meaning.</p>
+          <p>It's the day someone came into this world who would one day mean so much to me.</p>
+          <p>I don't know how to explain everything I feel today.</p>
+          <p>I just hope your birthday is filled with the happiness you deserve.</p>
+          <p>May your smile remain beautiful and your heart remain peaceful.</p>
+          <p>If I could wish one thing for you, it would be a lifetime of happiness.</p>
+          <p class="closing-line">Happy Birthday, Punam, to someone who will always have a special place in my heart. ❤️</p>
+        </article>
+
+        <div class="home-gap"></div>
+
+        <div class="nav-cards">
+          <article class="nav-card paper">
+            <div class="card-icon" aria-hidden="true">📸</div>
+            <h2>Photo Memories</h2>
+            <p>A little scrapbook of moments worth keeping.</p>
+            <button class="btn" data-goto="photos" type="button">Open Photos</button>
+          </article>
+          <article class="nav-card paper">
+            <div class="card-icon" aria-hidden="true">🎬</div>
+            <h2>Video Wishes</h2>
+            <p>A few moving memories, ready to play.</p>
+            <button class="btn" data-goto="videos" type="button">Open Videos</button>
+          </article>
+          <article class="nav-card paper">
+            <div class="card-icon" aria-hidden="true">💌</div>
+            <h2>Birthday Surprise</h2>
+            <p>A few lines of poetry, and a letter from the heart.</p>
+            <button class="btn" data-goto="shayari" type="button">Open Surprise</button>
+          </article>
+        </div>
+
+        <footer class="site-footer">Made with warm wishes and beautiful memories. ❤️</footer>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 3: PHOTO MEMORIES
+         HOW TO CHANGE PHOTOS: put your pictures in the "images" folder
+         and name them photo1.jpg ... photo6.jpg  (or change the src below).
+         ============================================================ -->
+    <section class="page" id="page-photos" data-page="photos">
+      <div class="wrap">
+        <header class="page-head">
+          <h1 class="script-title">Little Moments, Beautiful Memories 📸</h1>
+          <p class="subtitle">Some moments become memories that stay with us forever.</p>
+          <!-- EDIT HERE: short note (inspired by "A Beautiful Person, A Beautiful Memory" and "Thank You for the Memories") -->
+          <p class="intro-note">Punam, thank you for the smiles, the stories and the little things that made ordinary days feel bright.</p>
+        </header>
+
+        <div class="gallery">
+          <!-- EDIT HERE: photo captions are inside each <figcaption> -->
+          <figure class="polaroid tilt-1">
+            <div class="photo-frame">
+              <!-- PASTE YOUR PHOTO LINK HERE -->
+              <img src="images/photo1.jpg" alt="Birthday memory">
+            </div>
+            <figcaption>A beautiful memory to keep forever. ❤️</figcaption>
+          </figure>
+
+          <figure class="polaroid tilt-2">
+            <div class="photo-frame">
+              <!-- PASTE YOUR PHOTO LINK HERE -->
+              <img src="images/photo2.jpg" alt="Birthday memory">
+            </div>
+            <figcaption>Some smiles are unforgettable. 🌸</figcaption>
+          </figure>
+
+          <figure class="polaroid tilt-3">
+            <div class="photo-frame">
+              <!-- PASTE YOUR PHOTO LINK HERE -->
+              <img src="images/photo3.jpg" alt="Birthday memory">
+            </div>
+            <figcaption>Little moments, precious memories. ✨</figcaption>
+          </figure>
+
+          <figure class="polaroid tilt-2">
+            <div class="photo-frame">
+              <!-- PASTE YOUR PHOTO LINK HERE -->
+              <img src="images/photo4.jpg" alt="Birthday memory">
+            </div>
+            <figcaption>A day worth remembering. 🦋</figcaption>
+          </figure>
+
+          <figure class="polaroid tilt-3">
+            <div class="photo-frame">
+              <!-- PASTE YOUR PHOTO LINK HERE -->
+              <img src="images/photo5.jpg" alt="Birthday memory">
+            </div>
+            <figcaption>Memories that still bring a smile. 🌷</figcaption>
+          </figure>
+
+          <figure class="polaroid tilt-1">
+            <div class="photo-frame">
+              <!-- PASTE YOUR PHOTO LINK HERE -->
+              <img src="images/photo6.jpg" alt="Birthday memory">
+            </div>
+            <figcaption>Some chapters are always special. ❤️</figcaption>
+          </figure>
+        </div>
+
+        <nav class="page-nav">
+          <button class="btn ghost" data-goto="home" type="button">← Back to Home</button>
+          <button class="btn" data-goto="videos" type="button">Next: Video Wishes →</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 4: VIDEO WISHES
+         HOW TO CHANGE VIDEOS: put your clips in the "videos" folder
+         and name them video1.mp4 ... video3.mp4  (or change the src below).
+         script.js plays them when this page opens and pauses them when you leave.
+         ============================================================ -->
+    <section class="page" id="page-videos" data-page="videos">
+      <div class="wrap">
+        <header class="page-head">
+          <h1 class="script-title">A Few Moments to Remember 🎬</h1>
+          <p class="subtitle">Some memories are better experienced than explained.</p>
+          <!-- EDIT HERE: short note (inspired by "If Memories Could Speak") -->
+          <p class="intro-note">If memories could speak, they would simply say thank you, Punam, and wish you a lovely day.</p>
+        </header>
+
+        <div class="video-list">
+          <article class="video-card paper">
+            <div class="video-frame">
+              <!-- PASTE YOUR VIDEO LINK HERE -->
+              <video autoplay muted playsinline controls preload="metadata">
+                <source src="videos/video1.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h2>A Smile Worth Keeping</h2>
+            <p>One of those moments that still feels warm.</p>
+          </article>
+
+          <article class="video-card paper">
+            <div class="video-frame">
+              <!-- PASTE YOUR VIDEO LINK HERE -->
+              <video autoplay muted playsinline controls preload="metadata">
+                <source src="videos/video2.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h2>Laughter Along the Way</h2>
+            <p>Because happy memories deserve to be replayed.</p>
+          </article>
+
+          <article class="video-card paper">
+            <div class="video-frame">
+              <!-- PASTE YOUR VIDEO LINK HERE -->
+              <video autoplay muted playsinline controls preload="metadata">
+                <source src="videos/video3.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h2>Just a Little More</h2>
+            <p>A small piece of a beautiful chapter.</p>
+          </article>
+        </div>
+
+        <nav class="page-nav">
+          <button class="btn ghost" data-goto="home" type="button">← Back to Home</button>
+          <button class="btn" data-goto="shayari" type="button">Next: Shayari →</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 5: SHAYARI
+         EDIT HERE: the poetry lines are inside the <p class="verse"> tags.
+         ============================================================ -->
+    <section class="page" id="page-shayari" data-page="shayari">
+      <div class="wrap narrow">
+        <header class="page-head">
+          <h1 class="script-title">Kuch Yaadein, Kuch Alfaaz 🕊️</h1>
+          <p class="subtitle">Some feelings are difficult to express, but poetry finds its own way.</p>
+        </header>
+
+        <article class="poem-card paper">
+          <div class="poem-deco top" aria-hidden="true">✿ ❤ ✿</div>
+          <!-- EDIT HERE: dedication line -->
+          <p class="poem-dedication">For Punam</p>
+          <p class="verse">Teri yaad mein hum zamana bhool gaye,<br>Tujhe socha toh sochna bhool gaye...</p>
+          <p class="verse">Raaton ne poocha humse neend kahan hai,<br>Hum muskura diye, jawab dena bhool gaye...</p>
+          <p class="verse">Dil ke kone mein ek tasveer basi rahi,<br>Har roz dekhi par dard kehna bhool gaye...</p>
+          <p class="verse">Tere lafzon ki garmi abhi saath chalti hai,<br>Par un lafzon ka samajhna bhool gaye...</p>
+          <p class="verse">Kabhi khud ko tera humsafar samajhte the,<br>Apna hi pata poochhna bhool gaye...</p>
+          <p class="verse">Seekha tha dil haathon mein sambhal ke rakhna,<br>Ek thokar lagi aur jodna bhool gaye...</p>
+          <p class="verse">Log kehte rahe waqt sab theek kar deta hai,<br>Hum waqt ko hi dosh dena bhool gaye...</p>
+          <p class="verse">Tu paas nahi phir bhi kami jaati nahi,<br>Shayad kami ke saath jeena bhool gaye...</p>
+          <p class="verse">Hansi chehre pe rakh ke jee toh rahe hain,<br>Bas andar se zinda rehna bhool gaye...</p>
+          <p class="verse">Agar kabhi mile toh shikwe nahi honge,<br>Kyunki hum shikayat karna bhool gaye...</p>
+          <div class="poem-deco bottom" aria-hidden="true">❀ ✦ ❀</div>
+        </article>
+
+        <nav class="page-nav">
+          <button class="btn ghost" data-goto="home" type="button">← Back to Home</button>
+          <button class="btn" data-goto="letter" type="button">Next: Birthday Letter →</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 6: BIRTHDAY LETTER
+         EDIT HERE: change the letter text and the sign-off.
+         ============================================================ -->
+    <section class="page" id="page-letter" data-page="letter">
+      <div class="wrap narrow">
+        <article class="letter paper">
+          <h1 class="script-title">Ek Birthday Wish, Dil Ke Sabse Kareeb Se ❤️</h1>
+          <p class="date-badge"><span aria-hidden="true">✿</span> 24 December | A Special Day <span aria-hidden="true">✿</span></p>
+          <!-- EDIT HERE: letter greeting -->
+          <p class="letter-greeting">Dear Punam,</p>
+
+          <p>Aaj tumhara din hai, aur sach kahun toh mujhe samajh nahi aa raha ki shuruaat kahan se karun.</p>
+          <p>Dil mein kehne ke liye bahut kuch hai, lekin kabhi-kabhi alfaaz bhi kam pad jaate hain.</p>
+          <p>Sabse pehle, Happy Birthday us insaan ko jisne kabhi meri aam si zindagi ko bhi khaas bana diya tha.</p>
+          <p>Mujhe nahi pata ki main aaj bhi kabhi tumhare khayalon mein aata hoon ya nahi.</p>
+          <p>Mujhe nahi pata ki tumhe hamari woh chhoti-chhoti baatein, hasi-mazaak aur woh khoobsurat pal yaad hain ya nahi.</p>
+          <p>Lekin mujhe aaj bhi woh sab yaad hai, aur woh meri zindagi ke sabse khoobsurat lamhon mein se hain.</p>
+          <p>Main jaanta hoon ki ab sab kuch pehle jaisa nahi raha.</p>
+          <p>Shayad hum dono bhi ab pehle jaise nahi rahe.</p>
+          <p>Main samajhta hoon ki waqt ke saath feelings badal jaati hain, aur kisi ke dil mein zabardasti jagah nahi banayi ja sakti.</p>
+          <p>Lekin ek baat hai jise main kabhi jhootha nahi keh sakta, tum mere liye sach mein bahut khaas thi, hooo or agee bhii rahogii 🧿</p>
+          <p>Ho sakta hai mujhse galtiyan hui hon, ho sakta hai main tumhe kabhi theek se samajh nahi paaya.</p>
+          <p>Agar meri kisi baat ya harkat se tumhe kabhi takleef hui ho, toh dil se sorry.</p>
+          <p>Kaash main waqt mein peeche jaakar kuch cheezon ko behtar samajh paata.</p>
+          <p>Lekin main jaanta hoon ki guzra hua kal kabhi wapas nahi aata.</p>
+          <p>Kabhi-kabhi sochta hoon, agar hum aaj dobara milte, toh kya sab kuch alag hota?</p>
+          <p>Kya hum phir se ek doosre se baat kar paate?</p>
+          <p>Kya hum ek nayi shuruaat kar sakte?</p>
+          <p>Aur mere dil mein aaj bhi ek sawaal hai jo main tumse poochna chahta hoon.</p>
+          <p class="highlight-q">Kya hum dobara shuruaat kar sakte hain? ❤️</p>
+          <p>Pichhli baaton ko dohrane ke liye nahi, balki ek nayi kahani likhne ke liye.</p>
+          <p>Kya hum bina kisi expectations ke ek simple si conversation se shuruaat kar sakte hain?</p>
+          <p>Kya hum ek doosre ko phir se jaan sakte hain, jaise do log jo waqt ke saath badal gaye hain?</p>
+          <p>Mujhe nahi pata tumhara jawab kya hoga, aur main tumhare har faisle ki izzat karunga.</p>
+          <p>Main kabhi nahi chahta ki meri feelings tumhari khushi ke raaste mein aayein.</p>
+          <p>Bas aaj apne dil ki ek baat tum tak pahunchana chahta tha.</p>
+          <p>Agar tum dobara shuruaat nahi karna chahti, toh bhi meri dua hai ki tumhari zindagi hamesha khushiyon se bhari rahe.</p>
+          <p>Tumhare saare sapne poore hon, tumhari muskurahat kabhi kam na ho aur tumhe zindagi mein woh sab mile jiski tum haqdar ho.</p>
+          <p>Pata nahi kal kya hoga, lekin main aaj bhi shukrguzaar hoon ki kabhi hamare raaste mile the.</p>
+          <p><strong>Happy Birthday once again, Punam! ❤️</strong></p>
+          <p>Tum meri kahani ka ek bahut khoobsurat hissa thi, or age bhi rohogi, aur meri dil se dua hai ki tumhari aane wali kahani pehle se bhi zyada khoobsurat ho.</p>
+          <p><strong>Hamesha khush rehna, Punam. ❤️</strong></p>
+
+          <p class="signoff">With all my good wishes,<br>Someone who once shared a beautiful chapter with you. ❤️</p>
+        </article>
+
+        <nav class="page-nav">
+          <button class="btn ghost" data-goto="shayari" type="button">← Back to Shayari</button>
+          <button class="btn" data-goto="home" type="button">Return to Birthday Home ❤️</button>
+        </nav>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
